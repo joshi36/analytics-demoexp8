@@ -1,15 +1,45 @@
+<!DOCTYPE html>
 <html>
 <head>
-<title>Analytics Demo</title>
-</head>
-<body>
-<h1>Welcome to the Demo Website</h1>
-<p>This page is used for Google Analytics tracking.</p>
-<button onclick="trackClick()">Click Me</button>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <title>Analytics Demo</title>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QNBK352SRK"></script>
 <script>
 function trackClick() {
 alert("Button clicked");
+gtag('event', 'button_click', {
+'event_category': 'engagement',
+'event_label': 'demo_button'
+
+});
 }
 </script>
+</head>
+<body>
+    <h1>Welcome to the Demo Website</h1>
+    <p>This page is used for Google Analytics tracking.</p>
+    
+    <button onclick="trackClick()">Click Me</button>
+
+    <script>
+    function trackClick() {
+        alert("Button clicked");
+        
+        // 2. Optional: Track the button click as a custom event
+        gtag('event', 'button_click', {
+          'event_category': 'engagement',
+          'event_label': 'Demo Button'
+        });
+    }
+    </script>
 </body>
 </html>
